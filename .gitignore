@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+node_modules/
+build/
+backend/key/
+backend/data/news_cache.json
+# user-uploaded avatars (defaults are kept)
+database/database/images/*
+!database/database/images/default_doctor_avatar.jpg
+!database/database/images/default_patient_avatar.jpg
+.DS_Store
