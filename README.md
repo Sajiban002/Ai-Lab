@@ -1,15 +1,68 @@
 # Ai-Lab
-Интеллектуальный консультант на базе ИИ для определения диагноза по симптомам
 
-Python /backend:
-```bash
-pip install google-cloud-vision google-cloud-translate==2.0.1 google-auth python-dotenv fastapi httpx google-generativeai uvicorn aiofiles requests starlette
+An AI medical assistant that gives a preliminary assessment from symptoms and photos and connects patients with doctors through real-time chat.
+
+## Features
+
+- Symptom analysis with Google Gemini, returning possible conditions and first-aid guidance
+- Image analysis with Google Cloud Vision
+- Diagnosis history saved per user, exportable to PDF
+- Real-time patient-doctor chat (Socket.io)
+- Roles: patient, doctor, administrator
+- JWT authentication and avatar uploads
+- Health news feed with caching
+- Charts and an animated 3D assistant on the frontend
+
+## Architecture
+
 ```
-Node /database:
-```bash
-npm install sequelize pg pg-hstore express cors socket.io jsonwebtoken dotenv express-fileupload uuid
+React frontend (my-app/)
+   |-- Python FastAPI service (backend/)   Gemini, Cloud Vision, Cloud Translate, news
+   |-- Node.js / Express API (database/)   users, doctors, patients, chat, history
+              |-- PostgreSQL (Sequelize)
 ```
-React /my-app:
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| AI service | Python, FastAPI, Google Gemini, Google Cloud Vision, Google Cloud Translate |
+| API | Node.js, Express, Sequelize, Socket.io, JWT |
+| Database | PostgreSQL |
+| Frontend | React, React Router, Three.js, Framer Motion, Recharts, jsPDF |
+
+## Getting started
+
+**Database**: create a PostgreSQL database and import `MedAI.sql`.
+
+**AI service**
+
 ```bash
-npm install react react-dom three three/examples/jsm/loaders/GLTFLoader three/examples/jsm/controls/OrbitControls react-router-dom framer-motion @fortawesome/react-fontawesome @fortawesome/free-solid-svg-icons date-fns date-fns/locale jspdf axios recharts
+cd backend
+pip install -r requirements.txt
+# .env: GEMINI_API_KEY
+# Google service account key: backend/key/google_credentials.json
+uvicorn main:app --reload
 ```
+
+**API**
+
+```bash
+cd database
+npm install
+# .env: DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, SECRET_KEY, PORT
+node index.js
+```
+
+**Frontend**
+
+```bash
+cd my-app
+npm install
+npm start
+```
+
+## Disclaimer
+
+This is an educational project. Its output is not a medical diagnosis and does not replace a doctor.
+
